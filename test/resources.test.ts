@@ -44,6 +44,10 @@ describe('requests (verified on FluentEvent 1.3.0, 2026-12-06)', () => {
 		['event', 'create', 'POST', '/events'],
 		['event', 'get', 'GET', '/events/{eventId}'],
 		['event', 'update', 'PATCH', '/events/{eventId}'],
+		['guest', 'create', 'POST', '/events/{eventId}/guests'],
+		['guest', 'update', 'PATCH', '/events/{eventId}/guests/{guestId}'],
+		['guest', 'updateMany', 'POST', '/events/{eventId}/guests/bulk-action'],
+		['guest', 'deleteMany', 'POST', '/events/{eventId}/guests/bulk-action'],
 		['user', 'getAll', 'GET', '/users'],
 	])('%s.%s → %s %s', (resource, operation, method, url) => {
 		expect(request(resource, operation)).toMatchObject({ method, url });
@@ -61,6 +65,11 @@ describe('body and query mapping uses FluentEvent field names', () => {
 		['event', 'create', 'showGuestCount', 'body', 'show_guest_count'],
 		['event', 'getAll', 'calendarId', 'query', 'calendar_id'],
 		['event', 'getAll', 'period', 'query', 'period'],
+		['guest', 'create', 'sendEmail', 'body', 'send_email'],
+		['guest', 'create', 'userId', 'body', 'user_id'],
+		['guest', 'update', 'userId', 'body', 'user_id'],
+		['guest', 'updateMany', 'status', 'body', 'status'],
+		['guest', 'getAll', 'orderType', 'query', 'order_type'],
 		['user', 'getAll', 'roles', 'query', 'role_in'],
 	])('%s.%s %s → %s %s', (resource, operation, name, type, property) => {
 		expect(sendOf(resource, operation, name)).toMatchObject({ type, property });
