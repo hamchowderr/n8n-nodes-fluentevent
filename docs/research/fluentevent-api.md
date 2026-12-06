@@ -93,3 +93,19 @@ List: `search`, `status`, `order_by` (`id`, `name`, `email`, `status`, `created_
 7. A refused community registration (already registered, cancelled, waitlisted, checked in) answers HTTP 200 with `status: null` and a `refusal` code; the node turns it into an error. A full event without a waitlist is a 422.
 8. Event create and update compare the times after converting both to `timezone`: an end given with `Z` that falls before the start is refused ("End must be after the start").
 9. Community events are FluentCommunity posts with `content_type: event`, made through `POST /fluent-community/v2/feeds` with an `event` object; FluentEvent keeps them `private` and files them in the space's own calendar.
+
+## Live test (2026-12-06)
+
+Local n8n 2.50.6 with the packed node, against nodes-lab (FluentEvent 1.3.0, FluentCommunity 2.16.0):
+
+- Every operation of the 7 resources ran through n8n's routing engine (webhook workflows): 41 runs, including the refusal and validation paths.
+- Trigger: New Guest on every event, New Guest on one event and New Event were activated, then a guest and an event were added; each workflow fired once with the new record.
+- AI Agent (Anthropic model) with three FluentEvent tools found "Monthly Webinar", added a guest and checked them in.
+
+Lab fixtures added by the test (permanent): community event 7 "Lab Community Meetup" in Test Space, event 8 "Trigger Test Event" (draft), guests 14 and 15 on Monthly Webinar, page 50 "Lab Events" (the events page), email settings "Lab Events".
+
+## 6. Trigger design
+
+No outgoing webhooks. The trigger polls:
+- New Guest: `GET /events/{eventId}/guests` (default order `id DESC`), on one event or on every event (`GET /events`, all pages). Guest IDs are one global sequence, so the cursor is the highest guest ID seen.
+- New Event: `GET /events` (all pages; the list has no creation-time order), cursor = highest event ID seen.

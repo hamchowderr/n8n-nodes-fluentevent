@@ -138,16 +138,16 @@ Versions this list was checked against: `@n8n/node-cli` 1.4.1, `@n8n/eslint-plug
 |---|---|---|---|---|
 | H1 | `npm run lint` clean, including warnings. | test-your-node_node-linter, AGENTS.md | lint | ✅ |
 | H2 | `npm run build` clean. | using-the-n8n-node-tool | CI | ✅ |
-| H3 | Node runs in a real n8n with `npm run dev` (container from n8n 3.0; Docker or Podman, or `--external-n8n`). Restart `dev` after changing a description. | run-your-node-locally, troubleshooting | review | ⬜ |
+| H3 | Node runs in a real n8n with `npm run dev` (container from n8n 3.0; Docker or Podman, or `--external-n8n`). Restart `dev` after changing a description. | run-your-node-locally, troubleshooting | review | ✅ 2026-12-06: local n8n 2.50.6 ran every operation of all 7 resources against nodes-lab (FluentEvent 1.3.0) through webhook workflows, the trigger (three setups, each fired once) and an AI Agent using three FluentEvent tools. See `docs/research/fluentevent-api.md`, Live test |
 | H4 | `npx @n8n/scan-community-package n8n-nodes-<name>` passes (runs against the published npm package). | verification-guidelines | scan | ⬜ after first publish |
 | H5 | Unit tests (ours): every operation's method, URL, query and body keys match the vendor OpenAPI; every custom preSend/postReceive/pagination/listSearch/poll function; the error mapper per status. | ours | test | ✅ |
-| H6 | End-to-end (ours): the built node executed by n8n's own routing engine against a mock plugin server. | ours | review | ⬜ |
+| H6 | End-to-end (ours): the built node executed by n8n's own routing engine against a mock plugin server. | ours | review | ✅ 2026-12-06: same run, through n8n's routing engine against the live lab |
 
 ## I. Documentation
 
 | # | Requirement | Source | Check | FluentEvent |
 |---|---|---|---|---|
-| I1 | README with: what the node does, install steps, the operations list, credential setup (all auth details), compatibility (minimum n8n version), usage examples / example workflows, links to the service's API docs. | verification-guidelines, submit-community-nodes | review | ⬜ |
+| I1 | README with: what the node does, install steps, the operations list, credential setup (all auth details), compatibility (minimum n8n version), usage examples / example workflows, links to the service's API docs. | verification-guidelines, submit-community-nodes | review | ✅ |
 | I2 | CHANGELOG.md updated whenever the version changes (the release command writes it). | AGENTS.md | review | ✅ |
 | I3 | The codex `resources` and credential `documentationUrl` point at real pages. | codex-files | test | ✅ README anchors; they resolve once the repo is public (B12) |
 
