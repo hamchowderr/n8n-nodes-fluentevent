@@ -41,6 +41,9 @@ function request(resource: string, operation: string) {
 describe('requests (verified on FluentEvent 1.3.0, 2026-12-06)', () => {
 	it.each([
 		['calendar', 'update', 'PATCH', '/calendars/{calendarId}'],
+		['event', 'create', 'POST', '/events'],
+		['event', 'get', 'GET', '/events/{eventId}'],
+		['event', 'update', 'PATCH', '/events/{eventId}'],
 		['user', 'getAll', 'GET', '/users'],
 	])('%s.%s → %s %s', (resource, operation, method, url) => {
 		expect(request(resource, operation)).toMatchObject({ method, url });
@@ -51,6 +54,13 @@ describe('body and query mapping uses FluentEvent field names', () => {
 	it.each([
 		['calendar', 'create', 'themeColor', 'body', 'theme_color'],
 		['calendar', 'getAll', 'orderBy', 'query', 'order_by'],
+		['event', 'create', 'venueType', 'body', 'venue_type'],
+		['event', 'create', 'onlineMeetingUrl', 'body', 'online_meeting_url'],
+		['event', 'create', 'entryType', 'body', 'entry_type'],
+		['event', 'create', 'description', 'body', 'description_md'],
+		['event', 'create', 'showGuestCount', 'body', 'show_guest_count'],
+		['event', 'getAll', 'calendarId', 'query', 'calendar_id'],
+		['event', 'getAll', 'period', 'query', 'period'],
 		['user', 'getAll', 'roles', 'query', 'role_in'],
 	])('%s.%s %s → %s %s', (resource, operation, name, type, property) => {
 		expect(sendOf(resource, operation, name)).toMatchObject({ type, property });
