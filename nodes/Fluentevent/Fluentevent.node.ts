@@ -3,6 +3,7 @@ import { listSearch } from './listSearch';
 import { calendarFields, calendarOperations } from './resources/calendar';
 import { eventFields, eventOperations } from './resources/event';
 import { guestFields, guestOperations } from './resources/guest';
+import { reportFields, reportOperations } from './resources/report';
 import { userFields, userOperations } from './resources/user';
 
 export class Fluentevent implements INodeType {
@@ -44,6 +45,7 @@ export class Fluentevent implements INodeType {
 					{ name: 'Calendar', value: 'calendar' },
 					{ name: 'Event', value: 'event' },
 					{ name: 'Guest', value: 'guest' },
+					{ name: 'Report', value: 'report' },
 					{ name: 'User', value: 'user' },
 				],
 				default: 'event',
@@ -54,6 +56,8 @@ export class Fluentevent implements INodeType {
 			...eventFields,
 			guestOperations,
 			...guestFields,
+			reportOperations,
+			...reportFields,
 			userOperations,
 			...userFields,
 		],
