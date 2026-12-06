@@ -44,7 +44,8 @@
       "dist/credentials/FluenteventApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/Fluentevent/Fluentevent.node.js"
+      "dist/nodes/Fluentevent/Fluentevent.node.js",
+      "dist/nodes/FluenteventTrigger/FluenteventTrigger.node.js"
     ]
   },
   "devDependencies": {
