@@ -49,6 +49,9 @@ describe('requests (verified on FluentEvent 1.3.0, 2026-12-06)', () => {
 		['guest', 'updateMany', 'POST', '/events/{eventId}/guests/bulk-action'],
 		['guest', 'deleteMany', 'POST', '/events/{eventId}/guests/bulk-action'],
 		['report', 'getGuestTrends', 'GET', '/reports/guest-trends'],
+		['setting', 'createPage', 'POST', '/settings/create-page'],
+		['setting', 'previewEmail', 'GET', '/settings/email-notifications/preview/{emailType}'],
+		['setting', 'updateEmailNotifications', 'POST', '/settings/email-notifications'],
 		['user', 'getAll', 'GET', '/users'],
 	])('%s.%s → %s %s', (resource, operation, method, url) => {
 		expect(request(resource, operation)).toMatchObject({ method, url });
@@ -73,6 +76,15 @@ describe('body and query mapping uses FluentEvent field names', () => {
 		['guest', 'getAll', 'orderType', 'query', 'order_type'],
 		['report', 'getGuestTrends', 'startDate', 'query', 'start_date'],
 		['user', 'getAll', 'roles', 'query', 'role_in'],
+		['setting', 'createPage', 'title', 'body', 'title'],
+		['setting', 'updateEmail', 'fromEmail', 'body', 'from_email'],
+		['setting', 'updateEmail', 'replyToEmail', 'body', 'reply_to_email'],
+		['setting', 'updateEmailNotifications', 'reminderEnabled', 'body', 'reminder_to_guest.enabled'],
+		['setting', 'updateEmailNotifications', 'reminderTimes', 'body', 'reminder_to_guest.times'],
+		['setting', 'updateEmailNotifications', 'confirmation', 'body', 'registration_confirmation.enabled'],
+		['setting', 'updateGeneral', 'pageId', 'body', 'events_page_id'],
+		['setting', 'updateGeneral', 'disableEventViewSwitch', 'body', 'disable_event_view_switch'],
+		['setting', 'getPages', 'search', 'query', 'search'],
 	])('%s.%s %s → %s %s', (resource, operation, name, type, property) => {
 		expect(sendOf(resource, operation, name)).toMatchObject({ type, property });
 	});
