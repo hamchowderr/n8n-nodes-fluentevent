@@ -1,5 +1,6 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { listSearch } from './listSearch';
+import { calendarFields, calendarOperations } from './resources/calendar';
 import { userFields, userOperations } from './resources/user';
 
 export class Fluentevent implements INodeType {
@@ -38,10 +39,13 @@ export class Fluentevent implements INodeType {
 				type: 'options',
 				noDataExpression: true,
 				options: [
+					{ name: 'Calendar', value: 'calendar' },
 					{ name: 'User', value: 'user' },
 				],
-				default: 'user',
+				default: 'calendar',
 			},
+			calendarOperations,
+			...calendarFields,
 			userOperations,
 			...userFields,
 		],

@@ -1,0 +1,58 @@
+import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
+import { describe, expect, it } from 'vitest';
+import { Fluentevent } from '../nodes/Fluentevent/Fluentevent.node';
+
+const properties = new Fluentevent().description.properties;
+
+/** Every property (collection options included) shown for a resource and operation. */
+function fieldsFor(resource: string, operation: string): INodeProperties[] {
+	return properties
+		.filter((property) => {
+			const show = property.displayOptions?.show;
+			return (
+				property.name !== 'operation' &&
+				show?.resource?.includes(resource) &&
+				show?.operation?.includes(operation)
+			);
+		})
+		.flatMap((property) => [
+			property,
+			...((property.options ?? []) as INodeProperties[]).filter(
+				(option) => typeof option === 'object' && 'type' in option,
+			),
+		]);
+}
+
+function sendOf(resource: string, operation: string, name: string) {
+	const field = fieldsFor(resource, operation).find((property) => property.name === name);
+	expect(field, `${resource}.${operation} has '${name}'`).toBeDefined();
+	return field?.routing?.send;
+}
+
+function request(resource: string, operation: string) {
+	const ops = properties.find(
+		(property) =>
+			property.name === 'operation' && property.displayOptions?.show?.resource?.[0] === resource,
+	);
+	const option = (ops?.options as INodePropertyOptions[]).find((o) => o.value === operation);
+	return option?.routing?.request;
+}
+
+describe('requests (verified on FluentEvent 1.3.0, 2026-12-06)', () => {
+	it.each([
+		['calendar', 'update', 'PATCH', '/calendars/{calendarId}'],
+		['user', 'getAll', 'GET', '/users'],
+	])('%s.%s → %s %s', (resource, operation, method, url) => {
+		expect(request(resource, operation)).toMatchObject({ method, url });
+	});
+});
+
+describe('body and query mapping uses FluentEvent field names', () => {
+	it.each([
+		['calendar', 'create', 'themeColor', 'body', 'theme_color'],
+		['calendar', 'getAll', 'orderBy', 'query', 'order_by'],
+		['user', 'getAll', 'roles', 'query', 'role_in'],
+	])('%s.%s %s → %s %s', (resource, operation, name, type, property) => {
+		expect(sendOf(resource, operation, name)).toMatchObject({ type, property });
+	});
+});
