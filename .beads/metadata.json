@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "fluentevent",
+  "project_id": "0783d248-5612-4818-a021-0b64e0a691b7"
+}

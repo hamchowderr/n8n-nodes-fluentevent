@@ -1,0 +1,51 @@
+import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
+import { listSearch } from './listSearch';
+import { userFields, userOperations } from './resources/user';
+
+export class Fluentevent implements INodeType {
+	description: INodeTypeDescription = {
+		displayName: 'FluentEvent',
+		name: 'fluentevent',
+		icon: {
+			light: 'file:../../icons/fluentevent.svg',
+			dark: 'file:../../icons/fluentevent.dark.svg',
+		},
+		group: ['transform'],
+		version: 1,
+		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
+		description:
+			'Manage calendars, events and guest lists, check guests in, and read event reports in FluentEvent',
+		defaults: {
+			name: 'FluentEvent',
+		},
+		usableAsTool: true,
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
+		credentials: [{ name: 'fluenteventApi', required: true }],
+		requestDefaults: {
+			// The credential turns these relative paths into the site's REST URL.
+			ignoreHttpStatusErrors: true,
+			returnFullResponse: true,
+			headers: {
+				Accept: 'application/json',
+				'Content-Type': 'application/json',
+			},
+		},
+		properties: [
+			{
+				displayName: 'Resource',
+				name: 'resource',
+				type: 'options',
+				noDataExpression: true,
+				options: [
+					{ name: 'User', value: 'user' },
+				],
+				default: 'user',
+			},
+			userOperations,
+			...userFields,
+		],
+	};
+
+	methods = { listSearch };
+}

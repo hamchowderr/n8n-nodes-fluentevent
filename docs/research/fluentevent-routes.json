@@ -1,0 +1,220 @@
+[
+ {
+  "m": "GET",
+  "p": "/dashboard",
+  "controller": "DashboardController@get",
+  "skip": "Returns only the fixed text \"Welcome to the dashboard.\"; nothing to automate."
+ },
+ {
+  "m": "GET",
+  "p": "/users",
+  "controller": "UserController@getUsers",
+  "op": "user.getAll"
+ },
+ {
+  "m": "GET",
+  "p": "/settings/general",
+  "controller": "SettingsController@getGeneral",
+  "op": "setting.getGeneral"
+ },
+ {
+  "m": "POST",
+  "p": "/settings/general",
+  "controller": "SettingsController@updateGeneral",
+  "op": "setting.updateGeneral"
+ },
+ {
+  "m": "GET",
+  "p": "/settings/pages",
+  "controller": "SettingsController@getPages",
+  "op": "setting.getPages"
+ },
+ {
+  "m": "POST",
+  "p": "/settings/create-page",
+  "controller": "SettingsController@createPage",
+  "op": "setting.createPage"
+ },
+ {
+  "m": "GET",
+  "p": "/settings/email",
+  "controller": "SettingsController@getEmail",
+  "op": "setting.getEmail"
+ },
+ {
+  "m": "POST",
+  "p": "/settings/email",
+  "controller": "SettingsController@updateEmail",
+  "op": "setting.updateEmail"
+ },
+ {
+  "m": "GET",
+  "p": "/settings/email-notifications",
+  "controller": "SettingsController@getEmailNotifications",
+  "op": "setting.getEmailNotifications"
+ },
+ {
+  "m": "POST",
+  "p": "/settings/email-notifications",
+  "controller": "SettingsController@updateEmailNotifications",
+  "op": "setting.updateEmailNotifications"
+ },
+ {
+  "m": "GET",
+  "p": "/settings/email-notifications/preview/{type}",
+  "controller": "SettingsController@previewEmail",
+  "op": "setting.previewEmail"
+ },
+ {
+  "m": "GET",
+  "p": "/calendars",
+  "controller": "CalendarController@getAllCalendars",
+  "op": "calendar.getAll"
+ },
+ {
+  "m": "GET",
+  "p": "/calendars/options",
+  "controller": "CalendarController@getCalendarOptions",
+  "listSearch": "searchCalendars"
+ },
+ {
+  "m": "GET",
+  "p": "/calendars/{id}",
+  "controller": "CalendarController@getCalendar",
+  "op": "calendar.get"
+ },
+ {
+  "m": "POST",
+  "p": "/calendars",
+  "controller": "CalendarController@createCalendar",
+  "op": "calendar.create"
+ },
+ {
+  "m": "PATCH",
+  "p": "/calendars/{id}",
+  "controller": "CalendarController@updateCalendar",
+  "op": "calendar.update"
+ },
+ {
+  "m": "DELETE",
+  "p": "/calendars/{id}",
+  "controller": "CalendarController@deleteCalendar",
+  "op": "calendar.delete"
+ },
+ {
+  "m": "GET",
+  "p": "/reports",
+  "controller": "ReportController@getReports",
+  "op": "report.getOverview"
+ },
+ {
+  "m": "GET",
+  "p": "/reports/guest-trends",
+  "controller": "ReportController@getGuestTrends",
+  "op": "report.getGuestTrends"
+ },
+ {
+  "m": "GET",
+  "p": "/events",
+  "controller": "EventController@getAllEvents",
+  "op": "event.getAll"
+ },
+ {
+  "m": "GET",
+  "p": "/events/by-slug",
+  "controller": "EventController@getEventBySlug",
+  "op": "event.get",
+  "note": "Get with 'Event' set By Slug"
+ },
+ {
+  "m": "GET",
+  "p": "/events/{id}",
+  "controller": "EventController@getEvent",
+  "op": "event.get"
+ },
+ {
+  "m": "POST",
+  "p": "/events",
+  "controller": "EventController@createEvent",
+  "op": "event.create"
+ },
+ {
+  "m": "PATCH",
+  "p": "/events/{id}",
+  "controller": "EventController@updateEvent",
+  "op": "event.update"
+ },
+ {
+  "m": "DELETE",
+  "p": "/events/{id}",
+  "controller": "EventController@deleteEvent",
+  "op": "event.delete"
+ },
+ {
+  "m": "GET",
+  "p": "/events/{eventId}/guests",
+  "controller": "GuestController@getGuests",
+  "op": "guest.getAll"
+ },
+ {
+  "m": "POST",
+  "p": "/events/{eventId}/guests",
+  "controller": "GuestController@createGuest",
+  "op": "guest.create"
+ },
+ {
+  "m": "POST",
+  "p": "/events/{eventId}/guests/bulk-action",
+  "controller": "GuestController@handleBulkActions",
+  "op": "guest.updateMany",
+  "also": "guest.deleteMany"
+ },
+ {
+  "m": "PATCH",
+  "p": "/events/{eventId}/guests/{guestId}",
+  "controller": "GuestController@updateGuest",
+  "op": "guest.update"
+ },
+ {
+  "m": "DELETE",
+  "p": "/events/{eventId}/guests/{guestId}",
+  "controller": "GuestController@deleteGuest",
+  "op": "guest.delete"
+ },
+ {
+  "m": "GET",
+  "p": "/community/events",
+  "controller": "CommunityEventController@getEvents",
+  "op": "communityEvent.getAll"
+ },
+ {
+  "m": "GET",
+  "p": "/community/events/by-slug",
+  "controller": "CommunityEventController@getEventBySlug",
+  "op": "communityEvent.getPostSlug"
+ },
+ {
+  "m": "POST",
+  "p": "/community/events/{id}/register",
+  "controller": "CommunityEventController@register",
+  "op": "communityEvent.register"
+ },
+ {
+  "m": "POST",
+  "p": "/community/events/{id}/register-guest",
+  "controller": "CommunityEventController@registerGuest",
+  "skip": "Only for a logged-out visitor, with a nonce printed on the portal page. An authenticated API client is refused (policy registerGuest). Guest > Create adds a visitor instead."
+ },
+ {
+  "m": "POST",
+  "p": "/portal/events/{id}/register",
+  "controller": "PortalEventController@register",
+  "skip": "Needs the fevent_portal_register_<id> nonce printed on the public event page for the logged-in viewer. Event > RSVP is not reachable from an API client; Guest > Create and Update cover it."
+ },
+ {
+  "m": "POST",
+  "p": "/portal/events/{id}/register-guest",
+  "controller": "PortalEventController@registerGuest",
+  "skip": "Needs the fevent_portal_register_<id> nonce printed on the public event page. Guest > Create adds a visitor instead."
+ }
+]
