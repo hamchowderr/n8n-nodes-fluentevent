@@ -44,6 +44,36 @@ describe('every operation calls a documented FluentEvent route', () => {
 	});
 });
 
+describe('coverage: every FluentEvent route an API client can call', () => {
+	const implemented = new Set(rows.map((row) => `${row.resource}.${row.operation}`));
+
+	it.each(routes.filter((route) => route.op).map((route) => [`${route.m} ${route.p}`, route]))(
+		'%s is an operation',
+		(_name, route) => {
+			expect(implemented.has(String(route.op))).toBe(true);
+			if (route.also) expect(implemented.has(route.also)).toBe(true);
+		},
+	);
+
+	it('says why each route without an operation is left out', () => {
+		for (const route of routes) {
+			expect(Boolean(route.op || route.listSearch || route.skip)).toBe(true);
+			if (route.skip) expect(route.skip.length).toBeGreaterThan(20);
+		}
+	});
+
+	it('maps each operation to the route listed for it', () => {
+		for (const row of rows) {
+			const route = routeOf(row.option);
+			const name = `${row.resource}.${row.operation}`;
+			const listed = routes.filter((candidate) => candidate.op === name || candidate.also === name);
+			expect(listed.map((candidate) => `${candidate.m} ${normalise(candidate.p)}`)).toContain(
+				`${String(route?.m)} ${normalise(String(route?.p))}`,
+			);
+		}
+	});
+});
+
 describe('operation copy follows the n8n UX guidelines', () => {
 	it.each(rows.map((row) => [`${row.resource}.${row.operation}`, row]))('%s', (_name, row) => {
 		const { option } = row;
