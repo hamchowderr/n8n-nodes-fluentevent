@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-fluentevent",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "n8n community node for FluentEvent (WordPress events, RSVP and guest list plugin)",
   "license": "MIT",
   "homepage": "https://github.com/hamchowderr/n8n-nodes-fluentevent",
