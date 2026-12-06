@@ -48,6 +48,7 @@ describe('requests (verified on FluentEvent 1.3.0, 2026-12-06)', () => {
 		['guest', 'update', 'PATCH', '/events/{eventId}/guests/{guestId}'],
 		['guest', 'updateMany', 'POST', '/events/{eventId}/guests/bulk-action'],
 		['guest', 'deleteMany', 'POST', '/events/{eventId}/guests/bulk-action'],
+		['report', 'getGuestTrends', 'GET', '/reports/guest-trends'],
 		['user', 'getAll', 'GET', '/users'],
 	])('%s.%s → %s %s', (resource, operation, method, url) => {
 		expect(request(resource, operation)).toMatchObject({ method, url });
@@ -70,6 +71,7 @@ describe('body and query mapping uses FluentEvent field names', () => {
 		['guest', 'update', 'userId', 'body', 'user_id'],
 		['guest', 'updateMany', 'status', 'body', 'status'],
 		['guest', 'getAll', 'orderType', 'query', 'order_type'],
+		['report', 'getGuestTrends', 'startDate', 'query', 'start_date'],
 		['user', 'getAll', 'roles', 'query', 'role_in'],
 	])('%s.%s %s → %s %s', (resource, operation, name, type, property) => {
 		expect(sendOf(resource, operation, name)).toMatchObject({ type, property });
