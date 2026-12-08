@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.1.1 (2026-12-08)
+
+Changes asked for in n8n's verification review.
+
+- **Community Event › Get Post Slug**: Space Slug is now under **Options**.
+- **FluentEvent Trigger › New Guest**: the Event to watch is now under **Filters**. Leave it out to watch every event.
+- Both nodes are now version 1.1. Nodes already in a workflow stay on version 1 and keep working as before.
+
 ## 0.1.0 (2026-12-06)
 
 First release, built against FluentEvent 1.3.0. It covers every REST route an API client can call.
