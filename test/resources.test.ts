@@ -1,6 +1,7 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 import { describe, expect, it } from 'vitest';
 import { Fluentevent } from '../nodes/Fluentevent/Fluentevent.node';
+import { FluenteventTrigger } from '../nodes/FluenteventTrigger/FluenteventTrigger.node';
 
 const properties = new Fluentevent().description.properties;
 
@@ -92,5 +93,25 @@ describe('body and query mapping uses FluentEvent field names', () => {
 		['communityEvent', 'register', 'status', 'body', 'status'],
 	])('%s.%s %s → %s %s', (resource, operation, name, type, property) => {
 		expect(sendOf(resource, operation, name)).toMatchObject({ type, property });
+	});
+});
+
+describe('from version 1.1, optional fields sit in a collection', () => {
+	// Choices with a default, switches and paging controls may stay on the form.
+	const allowed = new Set(['resource', 'operation', 'returnAll', 'limit', 'output', 'fields', 'event']);
+	const v1Only = (property: INodeProperties) =>
+		JSON.stringify(property.displayOptions?.show?.['@version'] ?? '') === '[1]';
+	it.each([
+		['FluentEvent', properties],
+		['FluentEvent Trigger', new FluenteventTrigger().description.properties],
+	])('%s', (_name, list) => {
+		const loose = list.filter(
+			(property) =>
+				!v1Only(property) &&
+				!property.required &&
+				!['collection', 'fixedCollection', 'boolean'].includes(property.type) &&
+				!allowed.has(property.name),
+		);
+		expect(loose.map((property) => property.name)).toEqual([]);
 	});
 });

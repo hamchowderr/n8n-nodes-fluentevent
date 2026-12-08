@@ -160,8 +160,29 @@ export const communityEventFields: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g. meetups',
-		displayOptions: { show: show(['getPostSlug']) },
+		// Version 1 only: from 1.1 it lives in 'Options'.
+		displayOptions: { show: { ...show(['getPostSlug']), '@version': [1] } },
 		routing: { send: { type: 'query', property: 'space' } },
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show: { ...show(['getPostSlug']), '@version': [{ _cnd: { gte: 1.1 } }] } },
+		options: [
+			{
+				displayName: 'Space Slug',
+				name: 'spaceSlug',
+				description:
+					'The slug of the space the event is posted in. Leave out for an event posted outside any space.',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. meetups',
+				routing: query('space'),
+			},
+		],
 	},
 
 	// Get Many

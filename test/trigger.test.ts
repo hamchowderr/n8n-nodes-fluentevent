@@ -25,18 +25,22 @@ function poller(
 	staticData: IDataObject,
 	bodies: IDataObject[],
 	parameters: IDataObject,
+	typeVersion = 1,
 ) {
 	const request = vi.fn();
 	for (const body of bodies) request.mockResolvedValueOnce({ statusCode: 200, body });
 	const getNodeParameter = (name: string, fallback?: unknown, options?: IDataObject) => {
-		const value = name in parameters ? parameters[name] : fallback;
+		const found = name
+			.split('.')
+			.reduce<unknown>((at, key) => (at && typeof at === 'object' ? (at as IDataObject)[key] : undefined), parameters);
+		const value = found === undefined ? fallback : found;
 		if (options?.extractValue && value && typeof value === 'object') {
 			return (value as IDataObject).value;
 		}
 		return value;
 	};
 	const partial: Partial<IPollFunctions> = {
-		getNode: () => node,
+		getNode: () => ({ ...node, typeVersion }),
 		getMode: () => mode,
 		getNodeParameter: getNodeParameter as IPollFunctions['getNodeParameter'],
 		getWorkflowStaticData: () => staticData,
@@ -136,5 +140,32 @@ describe('New Event', () => {
 
 	it('is never usable as a tool', () => {
 		expect(trigger.description.usableAsTool).toBeUndefined();
+	});
+});
+
+describe('version 1.1 reads the event from Filters', () => {
+	it('polls only the event in Filters', async () => {
+		const staticData: IDataObject = {};
+		const parameters = { event: 'newGuest', filters: { eventId: { __rl: true, mode: 'id', value: '3' } } };
+		const { ctx, request } = poller('trigger', staticData, [guests(9)], parameters, 1.1);
+		expect(await trigger.poll.call(ctx)).toBeNull();
+		expect(staticData['newGuest:3']).toBe(9);
+		expect(request.mock.calls[0][1]).toMatchObject({ url: '/events/3/guests' });
+	});
+
+	it('watches every event when Filters is empty', async () => {
+		const staticData: IDataObject = {};
+		const { ctx, request } = poller('trigger', staticData, [events([3, 1]), guests(9)], { event: 'newGuest', filters: {} }, 1.1);
+		expect(await trigger.poll.call(ctx)).toBeNull();
+		expect(staticData['newGuest:']).toBe(9);
+		expect(request.mock.calls[0][1]).toMatchObject({ url: '/events' });
+	});
+
+	it('ignores a leftover top-level Event', async () => {
+		const staticData: IDataObject = {};
+		const parameters = { ...oneEvent, filters: {} };
+		const { ctx } = poller('trigger', staticData, [events([5, 1]), guests(4)], parameters, 1.1);
+		await trigger.poll.call(ctx);
+		expect(staticData['newGuest:']).toBe(4);
 	});
 });
