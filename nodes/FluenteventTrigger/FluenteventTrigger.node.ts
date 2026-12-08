@@ -124,7 +124,8 @@ export class FluenteventTrigger implements INodeType {
 			dark: 'file:../../icons/fluentevent.dark.svg',
 		},
 		group: ['trigger'],
-		version: 1,
+		version: [1, 1.1],
+		defaultVersion: 1.1,
 		subtitle: '={{$parameter["event"]}}',
 		description: 'Starts the workflow when a guest registers or is added, or an event is created',
 		defaults: {
@@ -159,7 +160,23 @@ export class FluenteventTrigger implements INodeType {
 				...eventLocator,
 				description: 'Only guests of this event. Leave empty for every event.',
 				required: false,
-				displayOptions: { show: { event: ['newGuest'] } },
+				// Version 1 only: from 1.1 it lives in 'Filters'.
+				displayOptions: { show: { event: ['newGuest'], '@version': [1] } },
+			},
+			{
+				displayName: 'Filters',
+				name: 'filters',
+				type: 'collection',
+				placeholder: 'Add Filter',
+				default: {},
+				displayOptions: { show: { event: ['newGuest'], '@version': [{ _cnd: { gte: 1.1 } }] } },
+				options: [
+					{
+						...eventLocator,
+						description: 'Only guests of this event. Leave out for every event.',
+						required: false,
+					},
+				],
 			},
 		],
 	};
@@ -170,7 +187,13 @@ export class FluenteventTrigger implements INodeType {
 		const eventName = this.getNodeParameter('event') as string;
 		const eventId =
 			eventName === 'newGuest'
-				? String(this.getNodeParameter('eventId', '', { extractValue: true }) ?? '').trim()
+				? String(
+						this.getNodeParameter(
+							this.getNode().typeVersion >= 1.1 ? 'filters.eventId' : 'eventId',
+							'',
+							{ extractValue: true },
+						) ?? '',
+					).trim()
 				: '';
 
 		const staticData = this.getWorkflowStaticData('node');

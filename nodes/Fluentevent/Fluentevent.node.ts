@@ -17,7 +17,8 @@ export class Fluentevent implements INodeType {
 			dark: 'file:../../icons/fluentevent.dark.svg',
 		},
 		group: ['transform'],
-		version: 1,
+		version: [1, 1.1],
+		defaultVersion: 1.1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
 			'Manage calendars, events and guest lists, check guests in, and read event reports in FluentEvent',
