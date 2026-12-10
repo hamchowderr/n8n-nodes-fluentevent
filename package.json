@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "description": "n8n community node for FluentEvent (WordPress events, RSVP and guest list plugin)",
   "license": "MIT",
-  "homepage": "https://github.com/hamchowderr/n8n-nodes-fluentevent",
+  "homepage": "https://github.com/otaku-solutions/n8n-nodes-fluentevent",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamchowderr/n8n-nodes-fluentevent.git"
+    "url": "git+https://github.com/otaku-solutions/n8n-nodes-fluentevent.git"
   },
   "publishConfig": {
     "access": "public"

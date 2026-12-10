@@ -18,7 +18,7 @@ export class FluenteventApi implements ICredentialType {
 		dark: 'file:../icons/fluentevent.dark.svg',
 	};
 
-	documentationUrl = 'https://github.com/hamchowderr/n8n-nodes-fluentevent#-credentials';
+	documentationUrl = 'https://github.com/otaku-solutions/n8n-nodes-fluentevent#-credentials';
 
 	properties: INodeProperties[] = [
 		{
