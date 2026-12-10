@@ -4,11 +4,11 @@
 
 ## What this is
 
-- n8n community node for FluentEvent, the WordPress events plugin by WPManageNinja (calendars, events, RSVP and registration, guest lists). Package `n8n-nodes-fluentevent`, repo `hamchowderr/n8n-nodes-fluentevent`, MIT.
+- n8n community node for FluentEvent, the WordPress events plugin by WPManageNinja (calendars, events, RSVP and registration, guest lists). Package `n8n-nodes-fluentevent`, repo `otaku-solutions/n8n-nodes-fluentevent`, MIT.
 - Target: verified community node, installable on n8n Cloud.
 - Coverage rule (Chowderr, 2026-12-06): the node covers every FluentEvent REST route an API client can call, not a curated subset. `test/operations.test.ts` checks every operation against `docs/research/fluentevent-routes.json`.
 - Shape: one action node (`nodes/Fluentevent`, declarative with programmatic hooks), one polling trigger node (`nodes/FluenteventTrigger`; FluentEvent has no outgoing webhooks), one credential (`credentials/FluenteventApi.credentials.ts`).
-- Built from the same template as `hamchowderr/n8n-nodes-fluentcrm` (copied via `n8n-nodes-fluentbooking`): the shared files (`credentials/`, `nodes/*/shared/`, the trigger's poller) are copied, not imported, because verified nodes can't have runtime dependencies. A fix to shared code goes to the other Fluent packages too.
+- Built from the same template as `otaku-solutions/n8n-nodes-fluentcrm` (copied via `n8n-nodes-fluentbooking`): the shared files (`credentials/`, `nodes/*/shared/`, the trigger's poller) are copied, not imported, because verified nodes can't have runtime dependencies. A fix to shared code goes to the other Fluent packages too.
 
 ## Read first
 
